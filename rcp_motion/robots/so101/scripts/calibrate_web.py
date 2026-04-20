@@ -209,14 +209,14 @@ class WebCalibrationController:
             return {"success": False, "message": f"无效状态: {self._state.value}"}
         
         try:
-            self._log("info", "正在连接机械臂...")
+            self._log("info", "正在连接机械臂... | Connecting to arm...")
             self._device = self._create_device()
             
             # Connect without auto-calibration
             self._device.bus.connect()
             
             # Disable torque and set operating mode
-            self._log("info", "禁用扭矩，准备标定...")
+            self._log("info", "禁用扭矩，准备标定... | Disabling torque, preparing for calibration")
             self._device.bus.disable_torque()
             
             from rcp_motion.robots.so101.hardware.motors.feetech import OperatingMode
@@ -224,19 +224,19 @@ class WebCalibrationController:
                 self._device.bus.write("Operating_Mode", motor, OperatingMode.POSITION.value)
             
             self._state = CalibrationState.CONNECTED
-            self._log("info", "✅ 连接成功，请将机械臂移动到中间位置")
+            self._log("info", "✅ 连接成功，请将机械臂移动到中间位置 | Connection successful, please move the arm to the middle position")
             
             return {
                 "success": True,
-                "message": "连接成功，请将机械臂移动到中间位置",
+                "message": "连接成功，请将机械臂移动到中间位置 | Connection successful, please move the arm to the middle position",
                 "motors": list(self._device.bus.motors.keys())
             }
             
         except Exception as e:
             self._error_message = str(e)
             self._state = CalibrationState.ERROR
-            self._log("error", f"连接失败: {e}")
-            return {"success": False, "message": f"连接失败: {e}"}
+            self._log("error", f"连接失败 | Connection failed: {e}")
+            return {"success": False, "message": f"连接失败 | Connection failed: {e}"}
     
     def record_middle_position(self) -> Dict[str, Any]:
         """
@@ -249,26 +249,26 @@ class WebCalibrationController:
             return {"success": False, "message": f"无效状态: {self._state.value}"}
         
         try:
-            self._log("info", "正在记录中间位置...")
+            self._log("info", "正在记录中间位置... | Recording middle position...")
             
             # Reset calibration and record homing offsets
             self._device.bus.reset_calibration()
             self._homing_offsets = self._device.bus.set_half_turn_homings()
             
             self._state = CalibrationState.MIDDLE_RECORDED
-            self._log("info", "✅ 中间位置已记录，请开始移动各关节到极限位置")
+            self._log("info", "✅ 中间位置已记录，请开始移动各关节到极限位置 | Middle position recorded, please move all joints to extreme positions")
             
             return {
                 "success": True,
-                "message": "中间位置已记录，请开始移动各关节到极限位置",
+                "message": "中间位置已记录，请开始移动各关节到极限位置 | Middle position recorded, please move all joints to extreme positions",
                 "homing_offsets": {k: int(v) for k, v in self._homing_offsets.items()}
             }
             
         except Exception as e:
             self._error_message = str(e)
             self._state = CalibrationState.ERROR
-            self._log("error", f"记录中间位置失败: {e}")
-            return {"success": False, "message": f"记录中间位置失败: {e}"}
+            self._log("error", f"记录中间位置失败 | Failed to record middle position: {e}")
+            return {"success": False, "message": f"记录中间位置失败 | Failed to record middle position: {e}"}
     
     def start_recording_range(self) -> Dict[str, Any]:
         """
@@ -281,7 +281,7 @@ class WebCalibrationController:
             return {"success": False, "message": f"无效状态: {self._state.value}"}
         
         try:
-            self._log("info", "开始记录运动范围...")
+            self._log("info", "开始记录运动范围... | Starting to record range of motion...")
             
             motors = list(self._device.bus.motors.keys())
             start_positions = self._device.bus.sync_read("Present_Position", motors, normalize=False)
@@ -298,19 +298,19 @@ class WebCalibrationController:
             )
             self._recording_thread.start()
             
-            self._log("info", "✅ 正在记录运动范围，请移动各关节到极限位置，完成后点击结束按钮")
+            self._log("info", "✅ 正在记录运动范围，请移动各关节到极限位置，完成后点击结束按钮 | Currently recording range of motion, please move all joints to extreme positions and click the stop button when done")
             
             return {
                 "success": True,
-                "message": "正在记录运动范围，请移动各关节到极限位置",
+                "message": "正在记录运动范围，请移动各关节到极限位置 | Currently recording range of motion, please move all joints to extreme positions",
                 "motors": motors
             }
             
         except Exception as e:
             self._error_message = str(e)
             self._state = CalibrationState.ERROR
-            self._log("error", f"开始记录失败: {e}")
-            return {"success": False, "message": f"开始记录失败: {e}"}
+            self._log("error", f"开始记录失败 | Failed to start recording: {e}")
+            return {"success": False, "message": f"开始记录失败 | Failed to start recording: {e}"}
     
     def _recording_loop(self):
         """Background loop to record motor positions."""
@@ -329,7 +329,7 @@ class WebCalibrationController:
                 time.sleep(0.02)  # 50Hz
                 
             except Exception as e:
-                self._log("warning", f"读取位置失败: {e}")
+                self._log("warning", f"读取位置失败: {e} | Failed to read position: {e}")
                 time.sleep(0.1)
     
     def get_recording_status(self) -> Dict[str, Any]:
@@ -340,7 +340,7 @@ class WebCalibrationController:
             Dict with current positions, mins, and maxes
         """
         if self._state != CalibrationState.RECORDING_RANGE:
-            return {"success": False, "message": f"未在记录状态: {self._state.value}"}
+            return {"success": False, "message": f"无效状态: {self._state.value} | Invalid state: {self._state.value}"}
         
         return {
             "success": True,
@@ -360,7 +360,7 @@ class WebCalibrationController:
             return {"success": False, "message": f"无效状态: {self._state.value}"}
         
         try:
-            self._log("info", "停止记录，正在保存标定数据...")
+            self._log("info", "停止记录，正在保存标定数据... | Stopping recording, saving calibration data...")
             
             # Stop recording thread
             self._stop_recording.set()
@@ -372,7 +372,7 @@ class WebCalibrationController:
             same_min_max = [motor for motor in motors if self._mins[motor] == self._maxes[motor]]
             if same_min_max:
                 self._state = CalibrationState.ERROR
-                msg = f"以下关节未移动: {same_min_max}"
+                msg = f"以下关节未移动 | Some joints did not move: {same_min_max}"
                 self._log("error", msg)
                 return {"success": False, "message": msg}
             
@@ -395,7 +395,7 @@ class WebCalibrationController:
             
             calibration_path = str(self._device.calibration_fpath)
             self._state = CalibrationState.DONE
-            self._log("info", f"✅ 标定完成！标定文件已保存到: {calibration_path}")
+            self._log("info", f"✅ 标定完成！标定文件已保存到: {calibration_path} | Calibration completed! Calibration file saved to: {calibration_path}")
             
             # Convert calibration data to serializable format
             calibration_data = {}
@@ -410,7 +410,7 @@ class WebCalibrationController:
             
             return {
                 "success": True,
-                "message": f"标定完成！标定文件已保存到: {calibration_path}",
+                "message": f"标定完成！标定文件已保存到: {calibration_path} | Calibration completed! Calibration file saved to: {calibration_path}",
                 "calibration_path": calibration_path,
                 "calibration_data": calibration_data
             }
@@ -418,8 +418,8 @@ class WebCalibrationController:
         except Exception as e:
             self._error_message = str(e)
             self._state = CalibrationState.ERROR
-            self._log("error", f"保存标定失败: {e}")
-            return {"success": False, "message": f"保存标定失败: {e}"}
+            self._log("error", f"保存标定失败 | Failed to save calibration: {e}")
+            return {"success": False, "message": f"保存标定失败 | Failed to save calibration: {e}"}
     
     def disconnect(self) -> Dict[str, Any]:
         """
@@ -435,18 +435,18 @@ class WebCalibrationController:
                 self._recording_thread.join(timeout=1.0)
             
             if self._device:
-                self._log("info", "正在断开连接...")
+                self._log("info", "正在断开连接... | Disconnecting from arm...")
                 self._device.bus.disconnect()
                 self._device = None
             
             self._state = CalibrationState.IDLE
-            self._log("info", "✅ 已断开连接")
+            self._log("info", "✅ 已断开连接 | Successfully disconnected")
             
-            return {"success": True, "message": "已断开连接"}
+            return {"success": True, "message": "已断开连接 | Successfully disconnected"}
             
         except Exception as e:
-            self._log("error", f"断开连接失败: {e}")
-            return {"success": False, "message": f"断开连接失败: {e}"}
+            self._log("error", f"断开连接失败 | Failed to disconnect: {e}")
+            return {"success": False, "message": f"断开连接失败 | Failed to disconnect: {e}"}
     
     def reset(self) -> Dict[str, Any]:
         """
@@ -462,7 +462,7 @@ class WebCalibrationController:
         self._maxes = {}
         self._current_positions = {}
         self._error_message = ""
-        return {"success": True, "message": "已重置"}
+        return {"success": True, "message": "已重置 | Successfully reset"}
 
 
 # Global controller instances for each arm

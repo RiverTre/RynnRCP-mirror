@@ -478,12 +478,12 @@ HTML_TEMPLATE = '''
         
         <!-- Navigation Tabs -->
         <div class="nav-tabs">
-            <button class="nav-tab active" onclick="showSection('device')" id="tab-device">1. 设备设置</button>
-            <button class="nav-tab" onclick="showSection('camera')" id="tab-camera">2. 相机配置</button>
-            <button class="nav-tab" onclick="showSection('follower-serial')" id="tab-follower-serial">3. 从臂串口</button>
-            <button class="nav-tab" onclick="showSection('follower-calib')" id="tab-follower-calib">4. 从臂标定</button>
-            <button class="nav-tab" onclick="showSection('leader-serial')" id="tab-leader-serial">5. 主臂串口</button>
-            <button class="nav-tab" onclick="showSection('leader-calib')" id="tab-leader-calib">6. 主臂标定</button>
+            <button class="nav-tab active" onclick="showSection('device')" id="tab-device">1. 设备设置 | Device Setting</button>
+            <button class="nav-tab" onclick="showSection('camera')" id="tab-camera">2. 相机配置 | Camera Configuration</button>
+            <button class="nav-tab" onclick="showSection('follower-serial')" id="tab-follower-serial">3. 从臂串口 | Slave Arm Serial Port</button>
+            <button class="nav-tab" onclick="showSection('follower-calib')" id="tab-follower-calib">4. 从臂标定 | Slave Arm Calibration</button>
+            <button class="nav-tab" onclick="showSection('leader-serial')" id="tab-leader-serial">5. 主臂串口 | Master Arm Serial Port</button>
+            <button class="nav-tab" onclick="showSection('leader-calib')" id="tab-leader-calib">6. 主臂标定 | Master Arm Calibration</button>
         </div>
         
         <!-- Section 1: Device Settings -->
@@ -491,7 +491,7 @@ HTML_TEMPLATE = '''
             <h2 class="section-title">📱 设备设置 (RynnBot) | Device Settings</h2>
             
             <div class="tip-box">
-                <h4>💡 提示</h4>
+                <h4>💡 提示 | Prompt</h4>
                 <p>配置 RynnBot 云平台连接参数，用于远程监控和控制。<br>
                 Configure RynnBot cloud platform connection parameters for remote monitoring and control.</p>
             </div>
@@ -514,24 +514,24 @@ HTML_TEMPLATE = '''
             </div>
             
             <div class="button-group">
-                <button class="btn btn-success" onclick="saveDeviceSettings()">💾 保存设置</button>
-                <button class="btn btn-primary" onclick="showSection('camera')">下一步 →</button>
+                <button class="btn btn-success" onclick="saveDeviceSettings()">💾 保存设置 | Save Settings</button>
+                <button class="btn btn-primary" onclick="showSection('camera')">下一步 → | Next Step →</button>
             </div>
         </div>
         
         <!-- Section 2: Camera Settings -->
         <div class="config-section" id="section-camera">
-            <h2 class="section-title">📷 相机配置 | Camera Configuration</h2>
+            <h2 class="section-title">📷 相机配置 | Camera Settings</h2>
             
             <div class="tip-box">
-                <h4>💡 提示</h4>
+                <h4>💡 提示 | Prompt</h4>
                 <p>点击相机下方的按钮将其绑定到对应的视角。<br>
                 Click the buttons below each camera to bind it to the corresponding view.</p>
             </div>
             
             <div class="button-group" style="margin-bottom: 20px;">
-                <button class="btn btn-primary" onclick="scanCameras()">🔍 扫描相机</button>
-                <button class="btn btn-warning" onclick="clearCameraMapping()">🗑️ 清除绑定</button>
+                <button class="btn btn-primary" onclick="scanCameras()">🔍 扫描相机 | Scan Cameras</button>
+                <button class="btn btn-warning" onclick="clearCameraMapping()">🗑️ 清除绑定 | Clear Binding</button>
             </div>
             
             <div class="mapping-display">
@@ -554,8 +554,8 @@ HTML_TEMPLATE = '''
             </div>
             
             <div class="button-group">
-                <button class="btn btn-success" onclick="saveCameraSettings()" id="btn-save-camera" disabled>💾 保存配置</button>
-                <button class="btn btn-primary" onclick="showSection('follower-serial')">下一步 →</button>
+                <button class="btn btn-success" onclick="saveCameraSettings()" id="btn-save-camera" disabled>💾 保存配置 | Save Settings</button>
+                <button class="btn btn-primary" onclick="showSection('follower-serial')">下一步 → | Next Step →</button>
             </div>
         </div>
         
@@ -564,7 +564,7 @@ HTML_TEMPLATE = '''
             <h2 class="section-title">🔌 从臂串口配置 | Follower Arm Serial</h2>
             
             <div class="tip-box">
-                <h4>💡 提示</h4>
+                <h4>💡 提示 | Prompt</h4>
                 <p>1. 先拔掉从臂的串口设备，点击"记录基线"<br>
                 2. 再插入从臂的串口设备，点击"检测新增"<br>
                 3. 选择检测到的串口设备<br>
@@ -575,12 +575,14 @@ HTML_TEMPLATE = '''
             </div>
             
             <div class="button-group" style="margin-bottom: 20px;">
-                <button class="btn btn-warning" onclick="recordSerialBaseline('follower')">📋 记录基线</button>
-                <button class="btn btn-primary" onclick="detectNewSerial('follower')">🔍 检测新增</button>
+                <button class="btn btn-warning" onclick="recordSerialBaseline('follower')">📋 记录基线 | Record Baseline</button>
+                <button class="btn btn-primary" onclick="detectNewSerial('follower')">🔍 检测新增 | Detect New</button>
             </div>
             
             <div id="follower-serial-status" style="color: #888; margin-bottom: 15px;">
                 当前状态: 等待操作...
+                <br>
+                Waiting for operation...
             </div>
             
             <div class="serial-list" id="follower-serial-list">
@@ -591,13 +593,13 @@ HTML_TEMPLATE = '''
             </div>
             
             <div style="margin-top: 20px; padding: 15px; background: #2a2a3e; border-radius: 8px;">
-                <span style="color: #888;">已选择的串口:</span>
+                <span style="color: #888;">已选择的串口 | Selected Port:</span>
                 <span id="follower-selected-port" style="color: #00ff88; font-weight: 600; margin-left: 10px;">(未选择)</span>
             </div>
             
             <div class="button-group">
-                <button class="btn btn-success" onclick="saveFollowerSerial()" id="btn-save-follower-serial" disabled>💾 保存配置</button>
-                <button class="btn btn-primary" onclick="showSection('follower-calib')">下一步 →</button>
+                <button class="btn btn-success" onclick="saveFollowerSerial()" id="btn-save-follower-serial" disabled>💾 保存配置 | Save Configuration</button>
+                <button class="btn btn-primary" onclick="showSection('follower-calib')">下一步 → | Next Step →</button>
             </div>
         </div>
         
@@ -612,6 +614,11 @@ HTML_TEMPLATE = '''
                 <strong>步骤2:</strong> 将机械臂各关节移动到中间位置，点击"记录中间位置"<br>
                 <strong>步骤3:</strong> 点击"开始记录范围"，然后移动各关节到极限位置<br>
                 <strong>步骤4:</strong> 完成后点击"结束并保存"<br>
+                <strong>Steps:</strong><br>
+                <strong>Step 1:</strong> Click "Connect Arm"<br>
+                <strong>Step 2:</strong> Move all joints to the middle position and click "Record Middle Position"<br>
+                <strong>Step 3:</strong> Click "Start Recording Range", then move all joints to the extreme positions<br>
+                <strong>Step 4:</strong> Click "Stop and Save" after completion
                 </p>
             </div>
             
@@ -619,57 +626,57 @@ HTML_TEMPLATE = '''
                 <div class="calib-step" id="follower-calib-step-1">
                     <div class="calib-step-number">1</div>
                     <div class="calib-step-content">
-                        <div class="calib-step-title">连接机械臂</div>
-                        <div class="calib-step-desc">建立与机械臂的通信连接</div>
+                        <div class="calib-step-title">连接机械臂 | Connect Arm</div>
+                        <div class="calib-step-desc">建立与机械臂的通信连接 | Establish communication with the arm</div>
                     </div>
                 </div>
                 <div class="calib-step" id="follower-calib-step-2">
                     <div class="calib-step-number">2</div>
                     <div class="calib-step-content">
-                        <div class="calib-step-title">记录中间位置</div>
-                        <div class="calib-step-desc">将各关节移动到中间位置后点击确认</div>
+                        <div class="calib-step-title">记录中间位置 | Record Middle Position</div>
+                        <div class="calib-step-desc">将各关节移动到中间位置后点击确认 | Move all joints to the middle position and click confirm</div>
                     </div>
                 </div>
                 <div class="calib-step" id="follower-calib-step-3">
                     <div class="calib-step-number">3</div>
                     <div class="calib-step-content">
-                        <div class="calib-step-title">记录运动范围</div>
-                        <div class="calib-step-desc">移动各关节到极限位置</div>
+                        <div class="calib-step-title">记录运动范围 | Record Motion Range</div>
+                        <div class="calib-step-desc">移动各关节到极限位置 | Move all joints to the extreme positions</div>
                     </div>
                 </div>
                 <div class="calib-step" id="follower-calib-step-4">
                     <div class="calib-step-number">4</div>
                     <div class="calib-step-content">
-                        <div class="calib-step-title">保存标定</div>
-                        <div class="calib-step-desc">保存标定数据到文件</div>
+                        <div class="calib-step-title">保存标定 | Save Calibration</div>
+                        <div class="calib-step-desc">保存标定数据到文件 | Save calibration data to file</div>
                     </div>
                 </div>
             </div>
             
             <div class="button-group" style="margin-top: 20px;">
-                <button class="btn btn-primary" onclick="calibConnect('follower')" id="btn-follower-connect">🔌 连接机械臂</button>
-                <button class="btn btn-warning" onclick="calibRecordMiddle('follower')" id="btn-follower-middle" disabled>📍 记录中间位置</button>
-                <button class="btn btn-success" onclick="calibStartRange('follower')" id="btn-follower-start-range" disabled>▶️ 开始记录范围</button>
-                <button class="btn btn-danger" onclick="calibStopRange('follower')" id="btn-follower-stop-range" disabled>⏹️ 结束并保存</button>
+                <button class="btn btn-primary" onclick="calibConnect('follower')" id="btn-follower-connect">🔌 连接机械臂 | Connect Arm</button>
+                <button class="btn btn-warning" onclick="calibRecordMiddle('follower')" id="btn-follower-middle" disabled>📍 记录中间位置 | Record Middle Position</button>
+                <button class="btn btn-success" onclick="calibStartRange('follower')" id="btn-follower-start-range" disabled>▶️ 开始记录范围 | Start Recording Range</button>
+                <button class="btn btn-danger" onclick="calibStopRange('follower')" id="btn-follower-stop-range" disabled>⏹️ 结束并保存 | Stop and Save</button>
             </div>
             
             <div class="button-group" style="margin-top: 10px;">
-                <button class="btn" style="background: #555;" onclick="calibDisconnect('follower')" id="btn-follower-disconnect" disabled>断开连接</button>
-                <button class="btn" style="background: #555;" onclick="calibReset('follower')">🔄 重置</button>
+                <button class="btn" style="background: #555;" onclick="calibDisconnect('follower')" id="btn-follower-disconnect" disabled>断开连接 | Disconnect</button>
+                <button class="btn" style="background: #555;" onclick="calibReset('follower')">🔄 重置 | Reset</button>
             </div>
             
             <!-- Status display -->
             <div id="follower-calib-status" style="margin-top: 20px; padding: 15px; background: #2a2a3e; border-radius: 8px;">
-                <span style="color: #888;">当前状态:</span>
-                <span id="follower-calib-state" style="color: #00d4ff; font-weight: 600; margin-left: 10px;">等待连接</span>
+                <span style="color: #888;">当前状态 | Current Status:</span>
+                <span id="follower-calib-state" style="color: #00d4ff; font-weight: 600; margin-left: 10px;">等待连接 | Waiting to Connect</span>
             </div>
             
             <!-- Motor positions display -->
             <div id="follower-motor-positions" style="display: none; margin-top: 15px; padding: 15px; background: #2a2a3e; border-radius: 8px;">
-                <h4 style="color: #888; margin-bottom: 10px;">📊 关节位置 (实时)</h4>
+                <h4 style="color: #888; margin-bottom: 10px;">📊 关节位置 (实时) | Joint Positions (Real-time)</h4>
                 <div style="font-family: 'Fira Code', monospace; font-size: 12px;">
                     <div style="display: grid; grid-template-columns: 120px 80px 80px 80px; gap: 5px; color: #888; margin-bottom: 5px;">
-                        <span>关节名称</span><span>最小值</span><span>当前值</span><span>最大值</span>
+                        <span>关节名称 | Joint Name</span><span>最小值 | Min Value</span><span>当前值 | Current Value</span><span>最大值 | Max Value</span>
                     </div>
                     <div id="follower-positions-grid"></div>
                 </div>
@@ -679,7 +686,7 @@ HTML_TEMPLATE = '''
             </div>
             
             <div class="button-group">
-                <button class="btn btn-primary" onclick="showSection('leader-serial')">下一步 →</button>
+                <button class="btn btn-primary" onclick="showSection('leader-serial')">下一步 → | Next Step →</button>
             </div>
         </div>
         
@@ -688,7 +695,7 @@ HTML_TEMPLATE = '''
             <h2 class="section-title">🔌 主臂串口配置 | Leader Arm Serial</h2>
             
             <div class="tip-box">
-                <h4>💡 提示</h4>
+                <h4>💡 提示 | Prompt</h4>
                 <p>1. 先拔掉主臂的串口设备，点击"记录基线"<br>
                 2. 再插入主臂的串口设备，点击"检测新增"<br>
                 3. 选择检测到的串口设备<br>
@@ -699,12 +706,12 @@ HTML_TEMPLATE = '''
             </div>
             
             <div class="button-group" style="margin-bottom: 20px;">
-                <button class="btn btn-warning" onclick="recordSerialBaseline('leader')">📋 记录基线</button>
-                <button class="btn btn-primary" onclick="detectNewSerial('leader')">🔍 检测新增</button>
+                <button class="btn btn-warning" onclick="recordSerialBaseline('leader')">📋 记录基线 | Record Baseline</button>
+                <button class="btn btn-primary" onclick="detectNewSerial('leader')">🔍 检测新增 | Detect New</button>
             </div>
             
             <div id="leader-serial-status" style="color: #888; margin-bottom: 15px;">
-                当前状态: 等待操作...
+                当前状态: 等待操作... | Current Status: Waiting for Operation...
             </div>
             
             <div class="serial-list" id="leader-serial-list">
@@ -715,13 +722,13 @@ HTML_TEMPLATE = '''
             </div>
             
             <div style="margin-top: 20px; padding: 15px; background: #2a2a3e; border-radius: 8px;">
-                <span style="color: #888;">已选择的串口:</span>
+                <span style="color: #888;">已选择的串口 | Selected Port:</span>
                 <span id="leader-selected-port" style="color: #00ff88; font-weight: 600; margin-left: 10px;">(未选择)</span>
             </div>
             
             <div class="button-group">
-                <button class="btn btn-success" onclick="saveLeaderSerial()" id="btn-save-leader-serial" disabled>💾 保存配置</button>
-                <button class="btn btn-primary" onclick="showSection('leader-calib')">下一步 →</button>
+                <button class="btn btn-success" onclick="saveLeaderSerial()" id="btn-save-leader-serial" disabled>💾 保存配置 | Save Configuration</button>
+                <button class="btn btn-primary" onclick="showSection('leader-calib')">下一步 → | Next Step →</button>
             </div>
         </div>
         
@@ -730,12 +737,16 @@ HTML_TEMPLATE = '''
             <h2 class="section-title">🎯 主臂标定 | Leader Arm Calibration</h2>
             
             <div class="tip-box">
-                <h4>💡 标定流程说明</h4>
+                <h4>💡 标定流程说明 | Calibration Process Description</h4>
                 <p>
                 <strong>步骤1:</strong> 点击"连接机械臂"按钮<br>
                 <strong>步骤2:</strong> 将机械臂各关节移动到中间位置，点击"记录中间位置"<br>
                 <strong>步骤3:</strong> 点击"开始记录范围"，然后移动各关节到极限位置<br>
                 <strong>步骤4:</strong> 完成后点击"结束并保存"<br>
+                <strong>Step 1:</strong> Click "Connect Arm"<br>
+                <strong>Step 2:</strong> Move all joints to the middle position and click "Record Middle Position"<br>
+                <strong>Step 3:</strong> Click "Start Recording Range", then move all joints to the extreme positions<br>
+                <strong>Step 4:</strong> Click "Stop and Save" after completion
                 </p>
             </div>
             
@@ -743,57 +754,57 @@ HTML_TEMPLATE = '''
                 <div class="calib-step" id="leader-calib-step-1">
                     <div class="calib-step-number">1</div>
                     <div class="calib-step-content">
-                        <div class="calib-step-title">连接机械臂</div>
-                        <div class="calib-step-desc">建立与机械臂的通信连接</div>
+                        <div class="calib-step-title">连接机械臂 | Connect Arm</div>
+                        <div class="calib-step-desc">建立与机械臂的通信连接 | Establish communication with the arm</div>
                     </div>
                 </div>
                 <div class="calib-step" id="leader-calib-step-2">
                     <div class="calib-step-number">2</div>
                     <div class="calib-step-content">
-                        <div class="calib-step-title">记录中间位置</div>
-                        <div class="calib-step-desc">将各关节移动到中间位置后点击确认</div>
+                        <div class="calib-step-title">记录中间位置 | Record Middle Position</div>
+                        <div class="calib-step-desc">将各关节移动到中间位置后点击确认 | Move all joints to the middle position and click confirm</div>
                     </div>
                 </div>
                 <div class="calib-step" id="leader-calib-step-3">
                     <div class="calib-step-number">3</div>
                     <div class="calib-step-content">
-                        <div class="calib-step-title">记录运动范围</div>
-                        <div class="calib-step-desc">移动各关节到极限位置</div>
+                        <div class="calib-step-title">记录运动范围 | Record Motion Range</div>
+                        <div class="calib-step-desc">移动各关节到极限位置 | Move all joints to the extreme positions</div>
                     </div>
                 </div>
                 <div class="calib-step" id="leader-calib-step-4">
                     <div class="calib-step-number">4</div>
                     <div class="calib-step-content">
-                        <div class="calib-step-title">保存标定</div>
-                        <div class="calib-step-desc">保存标定数据到文件</div>
+                        <div class="calib-step-title">保存标定 | Save Calibration</div>
+                        <div class="calib-step-desc">保存标定数据到文件 | Save calibration data to file</div>
                     </div>
                 </div>
             </div>
             
             <div class="button-group" style="margin-top: 20px;">
-                <button class="btn btn-primary" onclick="calibConnect('leader')" id="btn-leader-connect">🔌 连接机械臂</button>
-                <button class="btn btn-warning" onclick="calibRecordMiddle('leader')" id="btn-leader-middle" disabled>📍 记录中间位置</button>
-                <button class="btn btn-success" onclick="calibStartRange('leader')" id="btn-leader-start-range" disabled>▶️ 开始记录范围</button>
-                <button class="btn btn-danger" onclick="calibStopRange('leader')" id="btn-leader-stop-range" disabled>⏹️ 结束并保存</button>
+                <button class="btn btn-primary" onclick="calibConnect('leader')" id="btn-leader-connect">🔌 连接机械臂 | Connect Arm</button>
+                <button class="btn btn-warning" onclick="calibRecordMiddle('leader')" id="btn-leader-middle" disabled>📍 记录中间位置 | Record Middle Position</button>
+                <button class="btn btn-success" onclick="calibStartRange('leader')" id="btn-leader-start-range" disabled>▶️ 开始记录范围 | Start Recording Range</button>
+                <button class="btn btn-danger" onclick="calibStopRange('leader')" id="btn-leader-stop-range" disabled>⏹️ 结束并保存 | Stop and Save</button>
             </div>
             
             <div class="button-group" style="margin-top: 10px;">
-                <button class="btn" style="background: #555;" onclick="calibDisconnect('leader')" id="btn-leader-disconnect" disabled>断开连接</button>
-                <button class="btn" style="background: #555;" onclick="calibReset('leader')">🔄 重置</button>
+                <button class="btn" style="background: #555;" onclick="calibDisconnect('leader')" id="btn-leader-disconnect" disabled>断开连接 | Disconnect</button>
+                <button class="btn" style="background: #555;" onclick="calibReset('leader')">🔄 重置 | Reset</button>
             </div>
             
             <!-- Status display -->
             <div id="leader-calib-status" style="margin-top: 20px; padding: 15px; background: #2a2a3e; border-radius: 8px;">
-                <span style="color: #888;">当前状态:</span>
-                <span id="leader-calib-state" style="color: #00d4ff; font-weight: 600; margin-left: 10px;">等待连接</span>
+                <span style="color: #888;">当前状态: 等待连接 | Current Status: Waiting to Connect</span>
+                <span id="leader-calib-state" style="color: #00d4ff; font-weight: 600; margin-left: 10px;">等待连接 | Waiting to Connect</span>
             </div>
             
             <!-- Motor positions display -->
             <div id="leader-motor-positions" style="display: none; margin-top: 15px; padding: 15px; background: #2a2a3e; border-radius: 8px;">
-                <h4 style="color: #888; margin-bottom: 10px;">📊 关节位置 (实时)</h4>
+                <h4 style="color: #888; margin-bottom: 10px;">📊 关节位置 (实时) | Joint Positions (Real-time)</h4>
                 <div style="font-family: 'Fira Code', monospace; font-size: 12px;">
                     <div style="display: grid; grid-template-columns: 120px 80px 80px 80px; gap: 5px; color: #888; margin-bottom: 5px;">
-                        <span>关节名称</span><span>最小值</span><span>当前值</span><span>最大值</span>
+                        <span>关节名称 | Joint Name</span><span>最小值 | Min Value</span><span>当前值 | Current Value</span><span>最大值 | Max Value</span>
                     </div>
                     <div id="leader-positions-grid"></div>
                 </div>
@@ -803,7 +814,7 @@ HTML_TEMPLATE = '''
             </div>
             
             <div class="button-group">
-                <button class="btn btn-success" onclick="finishConfig()">✅ 完成配置</button>
+                <button class="btn btn-success" onclick="finishConfig()">✅ 完成配置 | Finish Configuration</button>
             </div>
         </div>
     </div>
@@ -811,17 +822,17 @@ HTML_TEMPLATE = '''
     <!-- Sudo Password Modal -->
     <div class="modal-overlay" id="sudo-modal">
         <div class="modal-dialog">
-            <div class="modal-title">🔐 需要 Sudo 权限</div>
+            <div class="modal-title">🔐 需要 Sudo 权限 | Sudo Permission Required</div>
             <div class="modal-desc">
-                设置串口权限需要管理员权限，请输入您的 sudo 密码：<br>
-                <small style="color: #666;">密码仅在本次操作中使用，不会被保存。</small>
+                设置串口权限需要管理员权限，请输入您的 sudo 密码：| Setting serial port permissions requires administrator privileges, please enter your sudo password:<br>
+                <small style="color: #666;">密码仅在本次操作中使用，不会被保存。| Password is valid for this session only and will not be saved.</small>
             </div>
             <input type="password" class="modal-input" id="sudo-password" 
-                   placeholder="请输入 sudo 密码" 
+                   placeholder="请输入 sudo 密码 | Enter sudo password" 
                    onkeypress="if(event.key==='Enter') confirmSudoPassword();">
             <div class="modal-buttons">
-                <button class="btn btn-primary" onclick="closeSudoModal()" style="background: #555;">取消</button>
-                <button class="btn btn-success" onclick="confirmSudoPassword()">确认</button>
+                <button class="btn btn-primary" onclick="closeSudoModal()" style="background: #555;">取消 | Cancel</button>
+                <button class="btn btn-success" onclick="confirmSudoPassword()">确认 | Confirm</button>
             </div>
         </div>
     </div>
@@ -911,23 +922,23 @@ HTML_TEMPLATE = '''
                 body: JSON.stringify(data)
             }).then(r => r.json()).then(d => {
                 if (d.success) {
-                    showToast('✅ 设备设置已保存', 'success');
+                    showToast('✅ 设备设置已保存 | Device settings saved successfully', 'success');
                     markTabCompleted('device');
                 } else {
-                    showToast('❌ 保存失败: ' + d.message, 'error');
+                    showToast('❌ 保存失败 | Save failed: ' + d.message, 'error');
                 }
             });
         }
         
         // ================== Camera Settings ==================
         function scanCameras() {
-            showToast('🔍 正在扫描相机...', 'info');
+            showToast('🔍 正在扫描相机... | Scanning cameras...', 'info');
             fetch('/api/camera/scan').then(r => r.json()).then(d => {
                 if (d.success) {
                     renderCameras(d.cameras);
-                    showToast('✅ 找到 ' + d.cameras.length + ' 个相机', 'success');
+                    showToast('✅ 找到 ' + d.cameras.length + ' 个相机 | Found ' + d.cameras.length + ' cameras', 'success');
                 } else {
-                    showToast('❌ 扫描失败: ' + d.message, 'error');
+                    showToast('❌ 扫描失败 | Scan failed: ' + d.message, 'error');
                 }
             });
         }
@@ -948,8 +959,8 @@ HTML_TEMPLATE = '''
                     <div class="camera-info">
                         <div class="camera-name">Camera ${cam.index}</div>
                         <div class="camera-actions">
-                            <button class="camera-btn front" onclick="bindCamera(${cam.index}, 'front')">📷 绑定前置</button>
-                            <button class="camera-btn wrist" onclick="bindCamera(${cam.index}, 'wrist')">📷 绑定腕部</button>
+                            <button class="camera-btn front" onclick="bindCamera(${cam.index}, 'front')">📷 绑定前置 | Bind Front</button>
+                            <button class="camera-btn wrist" onclick="bindCamera(${cam.index}, 'wrist')">📷 绑定腕部 | Bind Wrist</button>
                         </div>
                     </div>
                 `;
@@ -983,7 +994,7 @@ HTML_TEMPLATE = '''
                 frontEl.textContent = 'Camera ' + cameraMapping.front;
                 frontEl.classList.remove('unset');
             } else {
-                frontEl.textContent = '(未绑定)';
+                frontEl.textContent = '(未绑定) | (Not bound)';
                 frontEl.classList.add('unset');
             }
             
@@ -991,7 +1002,7 @@ HTML_TEMPLATE = '''
                 wristEl.textContent = 'Camera ' + cameraMapping.wrist;
                 wristEl.classList.remove('unset');
             } else {
-                wristEl.textContent = '(未绑定)';
+                wristEl.textContent = '(未绑定) | (Not bound)';
                 wristEl.classList.add('unset');
             }
             
@@ -1004,12 +1015,12 @@ HTML_TEMPLATE = '''
             cameraMapping = { front: null, wrist: null };
             updateCameraMappingDisplay();
             document.querySelectorAll('.camera-card').forEach(c => c.classList.remove('selected'));
-            showToast('🗑️ 已清除绑定', 'info');
+            showToast('🗑️ 已清除绑定 | Binding cleared', 'info');
         }
         
         function saveCameraSettings() {
             if (cameraMapping.front === null || cameraMapping.wrist === null) {
-                showToast('❌ 请先绑定两个相机', 'error');
+                showToast('❌ 请先绑定两个相机 | Please bind two cameras first', 'error');
                 return;
             }
             fetch('/api/camera/save', {
@@ -1021,10 +1032,10 @@ HTML_TEMPLATE = '''
                 })
             }).then(r => r.json()).then(d => {
                 if (d.success) {
-                    showToast('✅ 相机配置已保存', 'success');
+                    showToast('✅ 相机配置已保存 | Camera settings saved successfully', 'success');
                     markTabCompleted('camera');
                 } else {
-                    showToast('❌ 保存失败: ' + d.message, 'error');
+                    showToast('❌ 保存失败 | Save failed: ' + d.message, 'error');
                 }
             });
         }
@@ -1044,13 +1055,13 @@ HTML_TEMPLATE = '''
                     if (arm === 'follower') {
                         followerSerialBaseline = d.ports.map(p => p.device);
                         document.getElementById('follower-serial-status').innerHTML = 
-                            '<span class="status-badge info">基线已记录，检测到 ' + d.ports.length + ' 个端口</span>';
+                            '<span class="status-badge info">基线已记录，检测到 ' + d.ports.length + ' 个端口 | Base line recorded, ' + d.ports.length + ' ports detected</span>';
                     } else {
                         leaderSerialBaseline = d.ports.map(p => p.device);
                         document.getElementById('leader-serial-status').innerHTML = 
-                            '<span class="status-badge info">基线已记录，检测到 ' + d.ports.length + ' 个端口</span>';
+                            '<span class="status-badge info">基线已记录，检测到 ' + d.ports.length + ' 个端口 | Base line recorded, ' + d.ports.length + ' ports detected</span>';
                     }
-                    showToast('✅ 基线已记录，请插入设备后点击"检测新增"', 'success');
+                    showToast('✅ 基线已记录，请插入设备后点击"检测新增" | Base line recorded, please insert device and click "Detect New"', 'success');
                 }
             });
         }
@@ -1067,12 +1078,12 @@ HTML_TEMPLATE = '''
                     
                     const statusEl = document.getElementById(arm + '-serial-status');
                     if (newPorts.length > 0) {
-                        statusEl.innerHTML = '<span class="status-badge success">检测到 ' + newPorts.length + ' 个新端口</span>';
+                        statusEl.innerHTML = '<span class="status-badge success">检测到 ' + newPorts.length + ' 个新端口 | Detected ' + newPorts.length + ' new ports</span>';
                         if (newPorts.length === 1) {
                             selectSerialPort(arm, newPorts[0].device);
                         }
                     } else {
-                        statusEl.innerHTML = '<span class="status-badge warning">未检测到新端口，请确认设备已插入</span>';
+                        statusEl.innerHTML = '<span class="status-badge warning">未检测到新端口，请确认设备已插入 | No new ports detected, please confirm device is inserted</span>';
                     }
                 }
             });
@@ -1081,7 +1092,7 @@ HTML_TEMPLATE = '''
         function renderSerialList(arm, allPorts, newPorts) {
             const list = document.getElementById(arm + '-serial-list');
             if (allPorts.length === 0) {
-                list.innerHTML = '<div style="color: #888; text-align: center; padding: 20px;">未检测到任何串口</div>';
+                list.innerHTML = '<div style="color: #888; text-align: center; padding: 20px;">未检测到任何串口 | No serial ports detected</div>';
                 return;
             }
             
@@ -1098,7 +1109,7 @@ HTML_TEMPLATE = '''
                     </div>
                     <button class="btn btn-primary" style="padding: 8px 16px; font-size: 12px;" 
                             onclick="selectSerialPort('${arm}', '${port.device}')">
-                        选择
+                        选择 | Select
                     </button>
                 `;
                 list.appendChild(item);
@@ -1116,13 +1127,13 @@ HTML_TEMPLATE = '''
                 document.getElementById('leader-selected-port').textContent = device;
                 document.getElementById('btn-save-leader-serial').disabled = false;
             }
-            showToast('✅ 已选择: ' + device, 'success');
+            showToast('✅ 已选择 | Selected: ' + device, 'success');
         }
         
         function saveFollowerSerial() {
             console.log('[DEBUG] saveFollowerSerial called, selectedFollowerPort:', selectedFollowerPort);
             if (!selectedFollowerPort) {
-                showToast('❌ 请先选择串口', 'error');
+                showToast('❌ 请先选择串口 | Please select a serial port first', 'error');
                 return;
             }
             console.log('[DEBUG] Showing sudo modal...');
@@ -1135,10 +1146,10 @@ HTML_TEMPLATE = '''
                     body: JSON.stringify({ port: selectedFollowerPort, sudo_password: password })
                 }).then(r => r.json()).then(d => {
                     if (d.success) {
-                        showToast('✅ ' + (d.message || '从臂串口已保存'), 'success');
+                        showToast('✅ ' + (d.message || '从臂串口已保存 | Serial port saved successfully'), 'success');
                         markTabCompleted('follower-serial');
                     } else {
-                        showToast('❌ 保存失败: ' + d.message, 'error');
+                        showToast('❌ 保存失败 | Save failed: ' + d.message, 'error');
                     }
                 });
             });
@@ -1146,7 +1157,7 @@ HTML_TEMPLATE = '''
         
         function saveLeaderSerial() {
             if (!selectedLeaderPort) {
-                showToast('❌ 请先选择串口', 'error');
+                showToast('❌ 请先选择串口 | Please select a serial port first', 'error');
                 return;
             }
             // Show sudo modal first, then save with password
@@ -1157,10 +1168,10 @@ HTML_TEMPLATE = '''
                     body: JSON.stringify({ port: selectedLeaderPort, sudo_password: password })
                 }).then(r => r.json()).then(d => {
                     if (d.success) {
-                        showToast('✅ ' + (d.message || '主臂串口已保存'), 'success');
+                        showToast('✅ ' + (d.message || '主臂串口已保存 | Master arm serial port saved successfully'), 'success');
                         markTabCompleted('leader-serial');
                     } else {
-                        showToast('❌ 保存失败: ' + d.message, 'error');
+                        showToast('❌ 保存失败 | Save failed: ' + d.message, 'error');
                     }
                 });
             });
@@ -1186,12 +1197,12 @@ HTML_TEMPLATE = '''
             
             // Update state display
             const stateMap = {
-                'idle': '等待连接',
-                'connected': '已连接 - 请移动到中间位置',
-                'middle_recorded': '中间位置已记录',
-                'recording_range': '正在记录运动范围...',
-                'done': '标定完成',
-                'error': '错误'
+                'idle': '等待连接 | Waiting for connection',
+                'connected': '已连接 - 请移动到中间位置 | Connected - Please move to middle position',
+                'middle_recorded': '中间位置已记录 | Middle position recorded',
+                'recording_range': '正在记录运动范围... | Recording motion range...',
+                'done': '标定完成 | Calibration done',
+                'error': '错误 | Error'
             };
             stateEl.textContent = stateMap[state] || state;
             stateEl.style.color = state === 'error' ? '#ff4757' : (state === 'done' ? '#00ff88' : '#00d4ff');
@@ -1241,7 +1252,7 @@ HTML_TEMPLATE = '''
         }
         
         function calibConnect(arm) {
-            addCalibLog(arm, '正在连接机械臂...', 'info');
+            addCalibLog(arm, '正在连接机械臂... | Connecting to arm...', 'info');
             fetch('/api/calibration/connect', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
@@ -1250,19 +1261,19 @@ HTML_TEMPLATE = '''
                 if (d.success) {
                     updateCalibUI(arm, 'connected', '✅ ' + d.message);
                     document.getElementById(arm + '-motor-positions').style.display = 'block';
-                    showToast('✅ 连接成功', 'success');
+                    showToast('✅ 连接成功 | Connection successful', 'success');
                 } else {
                     updateCalibUI(arm, 'error', '❌ ' + d.message);
-                    showToast('❌ 连接失败: ' + d.message, 'error');
+                    showToast('❌ 连接失败 | Connection failed: ' + d.message, 'error');
                 }
             }).catch(e => {
                 updateCalibUI(arm, 'error', '❌ 连接异常: ' + e);
-                showToast('❌ 连接异常', 'error');
+                showToast('❌ 连接异常 | Connection error', 'error');
             });
         }
         
         function calibRecordMiddle(arm) {
-            addCalibLog(arm, '正在记录中间位置...', 'info');
+            addCalibLog(arm, '正在记录中间位置... | Recording middle position...', 'info');
             fetch('/api/calibration/record_middle', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
@@ -1270,7 +1281,7 @@ HTML_TEMPLATE = '''
             }).then(r => r.json()).then(d => {
                 if (d.success) {
                     updateCalibUI(arm, 'middle_recorded', '✅ ' + d.message);
-                    showToast('✅ 中间位置已记录', 'success');
+                    showToast('✅ 中间位置已记录 | Middle position recorded successfully', 'success');
                 } else {
                     addCalibLog(arm, '❌ ' + d.message, 'error');
                     showToast('❌ ' + d.message, 'error');
@@ -1279,7 +1290,7 @@ HTML_TEMPLATE = '''
         }
         
         function calibStartRange(arm) {
-            addCalibLog(arm, '开始记录运动范围...', 'info');
+            addCalibLog(arm, '开始记录运动范围... | Starting range recording...', 'info');
             fetch('/api/calibration/start_range', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
@@ -1287,7 +1298,7 @@ HTML_TEMPLATE = '''
             }).then(r => r.json()).then(d => {
                 if (d.success) {
                     updateCalibUI(arm, 'recording_range', '✅ ' + d.message);
-                    showToast('▶️ 开始记录，请移动各关节到极限位置', 'info');
+                    showToast('▶️ 开始记录，请移动各关节到极限位置 | Start recording, please move each joint to its extreme position', 'info');
                 } else {
                     addCalibLog(arm, '❌ ' + d.message, 'error');
                     showToast('❌ ' + d.message, 'error');
@@ -1296,7 +1307,7 @@ HTML_TEMPLATE = '''
         }
         
         function calibStopRange(arm) {
-            addCalibLog(arm, '停止记录，正在保存标定数据...', 'info');
+            addCalibLog(arm, '停止记录，正在保存标定数据... | Stopping recording, saving calibration data...', 'info');
             fetch('/api/calibration/stop_range', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
@@ -1304,10 +1315,10 @@ HTML_TEMPLATE = '''
             }).then(r => r.json()).then(d => {
                 if (d.success) {
                     updateCalibUI(arm, 'done', '✅ ' + d.message);
-                    showToast('🎉 标定完成！', 'success');
+                    showToast('🎉 标定完成！ | Calibration completed successfully', 'success');
                     markTabCompleted(arm + '-calib');
                     if (d.calibration_path) {
-                        addCalibLog(arm, '标定文件: ' + d.calibration_path, 'info');
+                        addCalibLog(arm, '标定文件 | Calibration file: ' + d.calibration_path, 'info');
                     }
                 } else {
                     addCalibLog(arm, '❌ ' + d.message, 'error');
@@ -1324,7 +1335,7 @@ HTML_TEMPLATE = '''
             }).then(r => r.json()).then(d => {
                 updateCalibUI(arm, 'idle', d.message);
                 document.getElementById(arm + '-motor-positions').style.display = 'none';
-                showToast('✅ 已断开连接', 'info');
+                showToast('✅ 已断开连接 | Disconnected successfully', 'info');
             });
         }
         
@@ -1334,10 +1345,10 @@ HTML_TEMPLATE = '''
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({ arm: arm })
             }).then(r => r.json()).then(d => {
-                updateCalibUI(arm, 'idle', '已重置');
+                updateCalibUI(arm, 'idle', '已重置 | Reset completed');
                 document.getElementById(arm + '-motor-positions').style.display = 'none';
                 document.getElementById(arm + '-calib-log').innerHTML = '';
-                showToast('🔄 已重置', 'info');
+                showToast('🔄 已重置 | Reset completed', 'info');
             });
         }
         
@@ -1371,7 +1382,7 @@ HTML_TEMPLATE = '''
         
         // ================== Finish Config ==================
         function finishConfig() {
-            showToast('🎉 配置完成，正在关闭程序...', 'success', 3000);
+            showToast('🎉 配置完成，正在关闭程序... | Configuration completed, shutting down...', 'success', 3000);
             fetch('/api/shutdown', { method: 'POST' })
                 .then(() => { setTimeout(() => { window.close(); }, 1000); })
                 .catch(() => {});
